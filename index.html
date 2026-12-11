@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heldie G. Macan — Curriculum Vitae</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Georgia', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(180deg, #fff7f9, #fff0f5);
+            min-height: 100vh;
+            color: #5a2e48;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 0 40px rgba(244, 114, 182, 0.12);
+            overflow: hidden;
+            border-radius: 18px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #f472b6, #fb7185, #fda4af);
+            color: white;
+            padding: 45px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .avatar {
+            width: 140px;
+            height: 140px;
+            flex-shrink: 0;
+            background: white;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #ec4899;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.3);
+        }
+        
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+        
+        .header-text h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            letter-spacing: 0.6px;
+        }
+        
+        .header-text p {
+            font-size: 17px;
+            opacity: 0.95;
+        }
+        
+        .contact-bar {
+            background: #fff0f5;
+            color: #9d174d;
+            padding: 15px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 14px;
+            border-bottom: 1px solid #fbcfe8;
+        }
+        
+        .contact-bar span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        main {
+            padding: 35px 40px;
+        }
+        
+        section {
+            margin-bottom: 35px;
+        }
+        
+        h2 {
+            color: #be185d;
+            font-size: 20px;
+            border-bottom: 2px solid #f9a8d4;
+            padding-bottom: 6px;
+            margin-bottom: 18px;
+            letter-spacing: 0.4px;
+        }
+        
+        .grid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .timeline-item {
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            font-size: 17px;
+            color: #752a50;
+        }
+        
+        .date {
+            color: #b77998;
+            font-size: 14px;
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        
+        ul li {
+            margin-bottom: 6px;
+            color: #633550;
+        }
+        
+        .project-card {
+            background: #fff7f9;
+            border-left: 4px solid #f472b6;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+        
+        .project-link {
+            display: inline-block;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            padding: 9px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+            box-shadow: 0 3px 10px rgba(236, 72, 153, 0.25);
+        }
+        
+        .project-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+        }
+        
+        footer {
+            background: #fff0f5;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+            color: #b77998;
+            border-top: 1px solid #fbcfe8;
+        }
+        
+        @media(max-width:600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .grid-two {
+                grid-template-columns: 1fr;
+            }
+            .contact-bar {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="avatar">
+                <img src="c:\Users\ay\Downloads\1000019832.jpg" alt="Heldie G. Macan">
+            </div>
+            <div class="header-text">
+                <h1>Heldie G. Macan</h1>
+                <p>🌸 Junior IT Technician • BSIT Graduate</p>
+                <p style="margin-top:8px; font-size:15px;">San Nicolas, Tudela, Misamis Occidental</p>
+            </div>
+        </header>
+
+        <div class="contact-bar">
+            <span>✉️ heldiemacan@gmail.com</span>
+            <span>📱 0945-236-2085</span>
+            <span>💗 github.com/heldiemacan</span>
+        </div>
+
+        <main>
+            <section>
+                <h2>👤 Professional Summary</h2>
+                <p>Motivated and detail-oriented BS Information Technology graduate with a passion for building beautiful, functional digital solutions. I bring creativity, dedication, and a strong willingness to learn. Eager to contribute my skills and
+                    grow with a wonderful team! 🌷</p>
+            </section>
+
+            <div class="grid-two">
+                <section>
+                    <h2>🎓 Education</h2>
+                    <div class="timeline-item">
+                        <h4>Bachelor of Science in Information Technology</h4>
+                        <p>University of Northwestern Mindanao</p>
+                        <p class="date">2025 – 2029</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Senior High School — TVL-ICT Track</h4>
+                        <p>Northwestern Mindanao Christian Colleges Inc.</p>
+                        <p class="date">2019 – 2025</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>🛠️ Skills</h2>
+                    <ul>
+                        <li>💻 Web Development: HTML, CSS, JavaScript</li>
+                        <li>🐍 Programming: Python, Java, C++</li>
+                        <li>🔧 Tools: VS Code, Git & GitHub</li>
+                        <li>🖥️ Systems: Windows & Linux basics</li>
+                        <li>💕 Tech Support, Basic Networking</li>
+                    </ul>
+                </section>
+            </div>
+
+            <section>
+                <h2>💼 Work Experience</h2>
+                <div class="timeline-item">
+                    <h4>IT Intern</h4>
+                    <p>Local Government Unit of Tudela, Misamis Occidental</p>
+                    <p class="date">August 2028 – November 2028</p>
+                    <ul>
+                        <li>Assisted in maintaining computer systems and troubleshooting</li>
+                        <li>Organized and digitized office records and databases</li>
+                        <li>Helped set up workstations with care and precision</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>🌷 My Project</h2>
+                <div class="project-card">
+                    <h4>🌸 Interactive Web Calculator</h4>
+                    <p>A beautiful, fully functional calculator built with HTML, CSS, and JavaScript. Supports all basic arithmetic operations with a clean, user-friendly interface.</p>
+                    <a href="calculator.html" class="project-link" target="_blank">💖 Open Calculator</a>
+                </div>
+            </section>
+
+            <section>
+                <h2>💐 Character References</h2>
+                <p><strong>Mr. Zariyah Smith </strong> — IT Instructor, Misamis Occidental State College</p>
+                <p style="font-size:14px; color:#b77998;">Available upon request 🌷</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>🌸 © 2026 Heldie G. Macan — Made with love 💕</p>
+        </footer>
+    </div>
+</body>
+
+</html>
