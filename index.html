@@ -5,12 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heldie G. Macan — Curriculum Vitae</title>
-    <!-- Google Font: Plus Jakarta Sans for clean, modern typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Theme Color Palette & Design Tokens */
         :root {
             --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #fce7f3 50%, #fff1f2 100%);
             --surface: #ffffff;
@@ -23,7 +21,6 @@
             --text-muted: #8f5674;
         }
 
-        /* Global CSS Reset */
         * {
             margin: 0;
             padding: 0;
@@ -39,7 +36,6 @@
             line-height: 1.6;
         }
 
-        /* Main Resume Card Container */
         .container {
             max-width: 920px;
             margin: 0 auto;
@@ -50,7 +46,6 @@
             border: 1px solid rgba(251, 207, 232, 0.8);
         }
 
-        /* Header with Subtle Decorative Radial Glow */
         header {
             position: relative;
             background: linear-gradient(135deg, #ec4899 0%, #f43f5e 55%, #fb7185 100%);
@@ -73,7 +68,6 @@
             pointer-events: none;
         }
 
-        /* Circular Avatar with Frosted Ring & Initials Fallback */
         .avatar {
             width: 138px;
             height: 138px;
@@ -104,7 +98,6 @@
             z-index: 1;
         }
 
-        /* Frosted Glass Role Badge */
         .badge-role {
             display: inline-block;
             background: rgba(255, 255, 255, 0.2);
@@ -131,7 +124,6 @@
             opacity: 0.92;
         }
 
-        /* Interactive Contact Pill Bar */
         .contact-bar {
             background: var(--surface-soft);
             padding: 16px 45px;
@@ -163,7 +155,6 @@
             box-shadow: 0 4px 12px rgba(244, 114, 182, 0.15);
         }
 
-        /* Main Content Area */
         main {
             padding: 40px 45px;
         }
@@ -195,7 +186,6 @@
             background: linear-gradient(90deg, var(--border-pink), transparent);
         }
 
-        /* Highlighted Summary Box */
         .summary-box {
             background: var(--surface-soft);
             padding: 20px 24px;
@@ -211,7 +201,6 @@
             gap: 32px;
         }
 
-        /* Vertical Timeline Styling */
         .timeline {
             border-left: 2px solid var(--border-pink);
             padding-left: 20px;
@@ -307,7 +296,6 @@
             border-color: var(--primary);
         }
 
-        /* Featured Project Card */
         .project-card {
             background: linear-gradient(135deg, #fff8fa 0%, #fdf2f8 100%);
             border: 1px solid var(--border-pink);
@@ -353,7 +341,6 @@
             box-shadow: 0 10px 20px rgba(219, 39, 119, 0.35);
         }
 
-        /* Character Reference Card */
         .reference-card {
             background: var(--surface-soft);
             padding: 18px 22px;
@@ -366,7 +353,6 @@
             gap: 10px;
         }
 
-        /* Footer */
         footer {
             background: var(--surface-soft);
             text-align: center;
@@ -376,7 +362,6 @@
             border-top: 1px solid var(--border-pink);
         }
 
-        /* Responsive Mobile & Tablet Adjustments */
         @media (max-width: 700px) {
             body {
                 padding: 15px 10px;
@@ -401,7 +386,6 @@
             }
         }
 
-        /* Print-Ready Styles for PDF Export */
         @media print {
             body {
                 background: white;
@@ -423,10 +407,8 @@
 
 <body>
     <div class="container">
-        <!-- Header Section -->
         <header>
             <div class="avatar">
-                <!-- Displays HM initials gracefully if profile.jpg is not found -->
                 <img src="profile.jpg" alt="Heldie G. Macan" onerror="this.style.display='none'; this.parentElement.textContent='HM';">
             </div>
             <div class="header-text">
@@ -436,16 +418,13 @@
             </div>
         </header>
 
-        <!-- Clickable Contact Pills -->
         <div class="contact-bar">
             <a href="mailto:heldiemacan@gmail.com" class="contact-pill">✉️ heldiemacan@gmail.com</a>
             <a href="tel:09452362085" class="contact-pill">📱 0945-236-2085</a>
             <a href="https://github.com/heldiemacan" target="_blank" rel="noopener noreferrer" class="contact-pill">💻 github.com/heldiemacan</a>
         </div>
 
-        <!-- Main Curriculum Vitae Content -->
         <main>
-            <!-- Professional Summary -->
             <section>
                 <h2>Professional Summary</h2>
                 <div class="summary-box">
@@ -453,7 +432,6 @@
                 </div>
             </section>
 
-            <!-- Two-Column Grid: Education & Technical Skills -->
             <div class="grid-two">
                 <section>
                     <h2>Education</h2>
@@ -498,7 +476,6 @@
                 </section>
             </div>
 
-            <!-- Experience Timeline -->
             <section>
                 <h2>Experience</h2>
                 <div class="timeline">
@@ -515,7 +492,6 @@
                 </div>
             </section>
 
-            <!-- Featured Project Card -->
             <section>
                 <h2>Featured Project</h2>
                 <div class="project-card">
@@ -527,7 +503,6 @@
                 </div>
             </section>
 
-            <!-- Character Reference -->
             <section>
                 <h2>Character Reference</h2>
                 <div class="reference-card">
@@ -540,7 +515,6 @@
             </section>
         </main>
 
-        <!-- Footer -->
         <footer>
             <p>© 2026 Heldie G. Macan — BSIT Portfolio & Curriculum Vitae 🌸</p>
         </footer>
