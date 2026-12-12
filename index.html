@@ -5,54 +5,93 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heldie G. Macan — Curriculum Vitae</title>
+    <!-- Google Font: Plus Jakarta Sans for clean, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Theme Color Palette & Design Tokens */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #fce7f3 50%, #fff1f2 100%);
+            --surface: #ffffff;
+            --surface-soft: #fff8fa;
+            --primary: #db2777;
+            --primary-dark: #9d174d;
+            --accent: #f472b6;
+            --border-pink: #fbcfe8;
+            --text-main: #4a2038;
+            --text-muted: #8f5674;
+        }
+
+        /* Global CSS Reset */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', 'Georgia', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
         }
-        
+
         body {
-            background: linear-gradient(180deg, #fff7f9, #fff0f5);
+            background: var(--bg-gradient);
             min-height: 100vh;
-            color: #5a2e48;
+            color: var(--text-main);
+            padding: 40px 20px;
+            line-height: 1.6;
         }
-        
+
+        /* Main Resume Card Container */
         .container {
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
-            background: #fff;
-            box-shadow: 0 0 40px rgba(244, 114, 182, 0.12);
+            background: var(--surface);
+            box-shadow: 0 20px 50px rgba(219, 39, 119, 0.12);
             overflow: hidden;
-            border-radius: 18px;
+            border-radius: 24px;
+            border: 1px solid rgba(251, 207, 232, 0.8);
         }
-        
+
+        /* Header with Subtle Decorative Radial Glow */
         header {
-            background: linear-gradient(135deg, #f472b6, #fb7185, #fda4af);
+            position: relative;
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 55%, #fb7185 100%);
             color: white;
-            padding: 45px;
+            padding: 48px 45px;
             display: flex;
-            gap: 30px;
+            gap: 32px;
             align-items: center;
+            overflow: hidden;
         }
-        
+
+        header::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+            top: -80px;
+            right: -60px;
+            pointer-events: none;
+        }
+
+        /* Circular Avatar with Frosted Ring & Initials Fallback */
         .avatar {
-            width: 140px;
-            height: 140px;
+            width: 138px;
+            height: 138px;
             flex-shrink: 0;
-            background: white;
+            background: #fff;
             border-radius: 50%;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 48px;
-            color: #ec4899;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.3);
+            font-size: 46px;
+            color: var(--primary);
+            font-weight: 700;
+            border: 4px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 10px 25px rgba(157, 23, 77, 0.28);
+            z-index: 1;
         }
-        
+
         .avatar img {
             width: 100%;
             height: 100%;
@@ -60,126 +99,323 @@
             object-position: top center;
             display: block;
         }
-        
+
+        .header-text {
+            z-index: 1;
+        }
+
+        /* Frosted Glass Role Badge */
+        .badge-role {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
         .header-text h1 {
-            font-size: 32px;
-            margin-bottom: 8px;
-            letter-spacing: 0.6px;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
         }
-        
-        .header-text p {
-            font-size: 17px;
-            opacity: 0.95;
+
+        .header-location {
+            font-size: 15px;
+            opacity: 0.92;
         }
-        
+
+        /* Interactive Contact Pill Bar */
         .contact-bar {
-            background: #fff0f5;
-            color: #9d174d;
-            padding: 15px 40px;
+            background: var(--surface-soft);
+            padding: 16px 45px;
             display: flex;
             flex-wrap: wrap;
-            gap: 25px;
-            font-size: 14px;
-            border-bottom: 1px solid #fbcfe8;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-pink);
         }
-        
-        .contact-bar span {
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #ffffff;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-pink);
+            transition: all 0.25s ease;
+        }
+
+        .contact-pill:hover {
+            background: #fdf2f8;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(244, 114, 182, 0.15);
+        }
+
+        /* Main Content Area */
+        main {
+            padding: 40px 45px;
+        }
+
+        section {
+            margin-bottom: 36px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 10px;
+            margin-bottom: 20px;
         }
-        
-        main {
-            padding: 35px 40px;
+
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--border-pink), transparent);
         }
-        
-        section {
-            margin-bottom: 35px;
+
+        /* Highlighted Summary Box */
+        .summary-box {
+            background: var(--surface-soft);
+            padding: 20px 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-pink);
+            color: var(--text-main);
+            font-size: 15px;
         }
-        
-        h2 {
-            color: #be185d;
-            font-size: 20px;
-            border-bottom: 2px solid #f9a8d4;
-            padding-bottom: 6px;
-            margin-bottom: 18px;
-            letter-spacing: 0.4px;
-        }
-        
+
         .grid-two {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 32px;
         }
-        
-        .timeline-item {
-            margin-bottom: 15px;
-        }
-        
-        h4 {
-            font-size: 17px;
-            color: #752a50;
-        }
-        
-        .date {
-            color: #b77998;
-            font-size: 14px;
-        }
-        
-        ul {
+
+        /* Vertical Timeline Styling */
+        .timeline {
+            border-left: 2px solid var(--border-pink);
             padding-left: 20px;
+            margin-left: 6px;
         }
-        
-        ul li {
-            margin-bottom: 6px;
-            color: #633550;
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 22px;
         }
-        
-        .project-card {
-            background: #fff7f9;
-            border-left: 4px solid #f472b6;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 10px;
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
         }
-        
-        .project-link {
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px #fce7f3;
+        }
+
+        h4 {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .institution {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .date {
             display: inline-block;
-            margin-top: 12px;
-            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            margin: 4px 0 8px;
+        }
+
+        .clean-list {
+            padding-left: 18px;
+            font-size: 14.5px;
+        }
+
+        .clean-list li {
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        /* Technical Skill Pill Badges */
+        .skill-group {
+            margin-bottom: 14px;
+        }
+
+        .skill-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #fdf2f8;
+            color: var(--primary-dark);
+            border: 1px solid var(--border-pink);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+            cursor: default;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Featured Project Card */
+        .project-card {
+            background: linear-gradient(135deg, #fff8fa 0%, #fdf2f8 100%);
+            border: 1px solid var(--border-pink);
+            border-left: 5px solid var(--primary);
+            padding: 24px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(219, 39, 119, 0.1);
+        }
+
+        .project-info p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .project-link {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #db2777, #f43f5e);
             color: white;
-            padding: 9px 24px;
-            border-radius: 30px;
+            padding: 11px 22px;
+            border-radius: 12px;
             text-decoration: none;
             font-size: 14px;
-            transition: 0.3s;
-            box-shadow: 0 3px 10px rgba(236, 72, 153, 0.25);
+            font-weight: 600;
+            transition: 0.25s ease;
+            box-shadow: 0 6px 16px rgba(219, 39, 119, 0.25);
         }
-        
+
         .project-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(219, 39, 119, 0.35);
         }
-        
+
+        /* Character Reference Card */
+        .reference-card {
+            background: var(--surface-soft);
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px dashed var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Footer */
         footer {
-            background: #fff0f5;
+            background: var(--surface-soft);
             text-align: center;
-            padding: 22px;
-            font-size: 14px;
-            color: #b77998;
-            border-top: 1px solid #fbcfe8;
+            padding: 20px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-pink);
         }
-        
-        @media(max-width:600px) {
+
+        /* Responsive Mobile & Tablet Adjustments */
+        @media (max-width: 700px) {
+            body {
+                padding: 15px 10px;
+            }
             header {
                 flex-direction: column;
                 text-align: center;
+                padding: 35px 25px;
+            }
+            .contact-bar, main {
+                padding: 25px;
+            }
+            .contact-bar {
+                justify-content: center;
             }
             .grid-two {
                 grid-template-columns: 1fr;
             }
-            .contact-bar {
-                justify-content: center;
+            .project-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Print-Ready Styles for PDF Export */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+            }
+            .project-link {
+                background: #db2777 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
         }
     </style>
@@ -187,92 +423,126 @@
 
 <body>
     <div class="container">
+        <!-- Header Section -->
         <header>
             <div class="avatar">
-                <img src="profile.jpg" alt="Heldie G. Macan">
+                <!-- Displays HM initials gracefully if profile.jpg is not found -->
+                <img src="profile.jpg" alt="Heldie G. Macan" onerror="this.style.display='none'; this.parentElement.textContent='HM';">
             </div>
             <div class="header-text">
+                <span class="badge-role">🌸 BSIT Student • Aspiring Web Developer</span>
                 <h1>Heldie G. Macan</h1>
-                <p>🌸 BSIT Student • Aspiring Web Developer</p>
-                <p style="margin-top:8px; font-size:15px;">San Nicolas, Tudela, Misamis Occidental</p>
+                <p class="header-location">📍 San Nicolas, Tudela, Misamis Occidental</p>
             </div>
         </header>
 
+        <!-- Clickable Contact Pills -->
         <div class="contact-bar">
-            <span>✉️ heldiemacan@gmail.com</span>
-            <span>📱 0945-236-2085</span>
-            <span>💗 github.com/heldiemacan</span>
+            <a href="mailto:heldiemacan@gmail.com" class="contact-pill">✉️ heldiemacan@gmail.com</a>
+            <a href="tel:09452362085" class="contact-pill">📱 0945-236-2085</a>
+            <a href="https://github.com/heldiemacan" target="_blank" rel="noopener noreferrer" class="contact-pill">💻 github.com/heldiemacan</a>
         </div>
 
+        <!-- Main Curriculum Vitae Content -->
         <main>
+            <!-- Professional Summary -->
             <section>
-                <h2>👤 Professional Summary</h2>
-                <p>Motivated and detail-oriented Information Technology student currently
-        pursuing a Bachelor of Science in Information Technology. Skilled in
-        basic web development, programming, troubleshooting, and computer
-        systems. Eager to gain practical experience, improve technical skills,
-        and contribute positively to a professional team. 🌷</p>
+                <h2>Professional Summary</h2>
+                <div class="summary-box">
+                    Motivated and detail-oriented Information Technology student currently pursuing a Bachelor of Science in Information Technology. Skilled in web development, programming, troubleshooting, and computer systems. Eager to gain practical experience, refine technical skills, and contribute positively to a collaborative development team. 🌷
+                </div>
             </section>
 
+            <!-- Two-Column Grid: Education & Technical Skills -->
             <div class="grid-two">
                 <section>
-                    <h2>🎓 Education</h2>
-                    <div class="timeline-item">
-                        <h4>Bachelor of Science in Information Technology</h4>
-                        <p>University of Northwestern Mindanao</p>
-                        <p class="date">2025 – Present</p>
-                    </div>
-                    <div class="timeline-item">
-                        <h4>Senior High School — TVL-ICT Track</h4>
-                        <p>Northwestern Mindanao Christian Colleges Inc.</p>
-                        <p class="date">2019 – 2025</p>
+                    <h2>Education</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>Bachelor of Science in Information Technology</h4>
+                            <p class="institution">University of Northwestern Mindanao</p>
+                            <span class="date">2025 – Present</span>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Senior High School — TVL-ICT Track</h4>
+                            <p class="institution">Northwestern Mindanao Christian Colleges Inc.</p>
+                            <span class="date">2019 – 2025</span>
+                        </div>
                     </div>
                 </section>
 
                 <section>
-                    <h2>🛠️ Skills</h2>
-                    <ul>
-                        <li>💻 Web Development: HTML, CSS, JavaScript</li>
-                        <li>🐍 Programming: Python, Java, C++</li>
-                        <li>🔧 Tools: VS Code, Git & GitHub</li>
-                        <li>🖥️ Systems: Windows & Linux basics</li>
-                        <li>💕 Tech Support, Basic Networking</li>
-                    </ul>
+                    <h2>Technical Skills</h2>
+                    <div class="skill-group">
+                        <span class="skill-label">Web & Programming</span>
+                        <div class="skill-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Java</span>
+                            <span class="tag">C++</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-label">Tools & Systems</span>
+                        <div class="skill-tags">
+                            <span class="tag">Git & GitHub</span>
+                            <span class="tag">VS Code</span>
+                            <span class="tag">Windows</span>
+                            <span class="tag">Linux Basics</span>
+                            <span class="tag">Tech Support</span>
+                            <span class="tag">Networking</span>
+                        </div>
+                    </div>
                 </section>
             </div>
 
+            <!-- Experience Timeline -->
             <section>
-                <h2>💼 Work Experience</h2>
-                <div class="timeline-item">
-                    <h4>Student IT Experience</h4>
-                    <p>Academic and Personal Projects</p>
-                    <p class="date">2025 – Present</p>
-                    <ul>
-                        <li>Created basic websites using HTML, CSS, and JavaScript</li>
-                        <li>Practiced programming using Python, Java, and C++</li>
-                        <li>Used GitHub to organize and share personal projects</li>
-                    </ul>
+                <h2>Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Student IT Experience</h4>
+                        <p class="institution">Academic & Personal Projects</p>
+                        <span class="date">2025 – Present</span>
+                        <ul class="clean-list">
+                            <li>Designed and built responsive web pages using HTML, CSS, and JavaScript.</li>
+                            <li>Developed foundational programming logic in Python, Java, and C++.</li>
+                            <li>Managed source code and version control using Git and GitHub.</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
+            <!-- Featured Project Card -->
             <section>
-                <h2>🌷 My Project</h2>
+                <h2>Featured Project</h2>
                 <div class="project-card">
-                    <h4>🌸 Interactive Web Calculator</h4>
-                    <p>A beautiful, fully functional calculator built with HTML, CSS, and JavaScript. Supports all basic arithmetic operations with a clean, user-friendly interface.</p>
-                    <a href="https://heldie22.github.io/heldieCalcu/" class="project-link" target="_blank">💖 Open Calculator</a>
+                    <div class="project-info">
+                        <h4>🌸 Interactive Web Calculator</h4>
+                        <p>A responsive, fully functional calculator built with HTML, CSS, and JavaScript supporting arithmetic operations with a clean interface.</p>
+                    </div>
+                    <a href="https://heldie22.github.io/heldieCalcu/" class="project-link" target="_blank" rel="noopener noreferrer">Live Demo →</a>
                 </div>
             </section>
 
+            <!-- Character Reference -->
             <section>
-                <h2>💐 Character References</h2>
-                <p><strong>Mr. Zariyah Smith </strong> — IT Instructor, Misamis Occidental State College</p>
-                <p style="font-size:14px; color:#b77998;">Available upon request 🌷</p>
+                <h2>Character Reference</h2>
+                <div class="reference-card">
+                    <div>
+                        <h4>Mr. Zariyah Smith</h4>
+                        <p class="institution">IT Instructor, Misamis Occidental State College</p>
+                    </div>
+                    <span class="date" style="margin:0;">Available upon request</span>
+                </div>
             </section>
         </main>
 
+        <!-- Footer -->
         <footer>
-            <p>🌸 © 2026 Heldie G. Macan — BSIT Student 💕</p>
+            <p>© 2026 Heldie G. Macan — BSIT Portfolio & Curriculum Vitae 🌸</p>
         </footer>
     </div>
 </body>
